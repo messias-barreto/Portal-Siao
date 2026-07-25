@@ -1,0 +1,17 @@
+node_modules
+npm-debug.log
+dist
+.git
+.github
+.vscode
+coverage
+logs
+*.log
+tmp
+.env
+.env.*
+!.env.example
+docker
+docker-compose.yml
+vibe
+*.md
