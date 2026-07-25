@@ -73,11 +73,14 @@ A API sobe em `http://localhost:3000` (ou na porta definida em `PORT`).
 
 ### Rodando sem Node instalado localmente
 
-Se você não tem Node.js instalado na máquina, dá para rodar os comandos acima dentro de um container:
+Se você não tem Node.js instalado na máquina, use o `docker-compose.override.yml` do projeto — ele já builda o serviço `node` com todas as devDependencies (target `development`) e monta `src/` como volume, então não precisa rebuildar a cada mudança de código:
 
 ```bash
-docker run --rm -v "${PWD}:/usr/src/app" -w /usr/src/app node:22-alpine sh -c "npm ci && npm test"
+docker compose build node
+docker compose run --rm --no-deps node npm test
 ```
+
+O `--no-deps` pula mysql/redis, que não são necessários pois os testes usam um repositório fake em memória.
 
 ## Documentação
 
