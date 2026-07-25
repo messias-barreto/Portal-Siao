@@ -1,4 +1,4 @@
-# Portal SIAO
+# ✡️ Portal SIAO
 
 API do Portal SIAO — um portal de devocional diário. Projeto de portfólio/estudo construído para praticar Clean Architecture, DDD e Arquitetura Hexagonal em Node.js/TypeScript.
 
